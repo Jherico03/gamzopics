@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slot Machine</title>
+    <link rel="icon" type="image/x-icon" href="sm-removebg-preview.png">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="sm.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-center">
+            <span>Bet: <i id="bet">1</i></span>
+            <span id="el-win" style="display: none;">Win: +<i id="win">0</i></span>
+            <span id="el-money" class="col-red">
+  Money <img id="money-icon" src="G-removebg-preview.png" alt="money icon" />
+  : <i id="money">0</i>
+</span>
+
+        </div>
+        <div class="header-right">
+            <button id="btn-putmoney">Put Money 💵</button>
+            <button id="btn-withdraw">Withdraw 💵</button>
+            <button id="btn-quit">Back to Home</button>
+        </div>
+    </header>
+    <main>
+        <section class="s-game">
+            <div class="c-game">
+                <div id="game-area">
+                    <div class="c-column"><div class="column"></div></div>
+                    <div class="c-column"><div class="column"></div></div>
+                    <div class="c-column"><div class="column"></div></div>
+                    <div class="c-column"><div class="column"></div></div>
+                    <div class="c-column"><div class="column"></div></div>
+                </div>
+                <span class="line line-1 left">-1-</span>
+                <span class="line line-1 right">-1-</span>
+                <span class="line line-2 left">-2-</span>
+                <span class="line line-2 right">-2-</span>
+                <span class="line line-3 left">-3-</span>
+                <span class="line line-3 right">-3-</span>
+            </div>
+        </section>
+        <section class="s-btns">
+            <div class="c-btn">
+                <label for="input-bet" style="color: white;">Enter Bet Amount:</label>
+                <input type="number" id="input-bet" min="1" value="1" style="padding: 10px; font-size: 16px; width: 80px; margin-top: 10px;">
+            </div>
+            <div class="c-btn"><button id="btn-spin">SPIN</button></div>
+            <div class="c-btn">
+                <table>
+                    <tr>
+                        <td>Line</td>
+                        <td>3🍎</td>
+                        <td>4🍎</td>
+                        <td>5🍎</td>
+                    </tr>
+                    <tr>
+                        <td style="color: blue;">Line 1</td>
+                        <td>100*bet</td>
+                        <td>1000*bet</td>
+                        <td>100000*bet</td>
+                    </tr>
+                    <tr>
+                        <td style="color: green;">Line 2</td>
+                        <td>2*bet</td>
+                        <td>5*bet</td>
+                        <td>1000*bet</td>
+                    </tr>
+                    <tr>
+                        <td style="color: red;">Line 3</td>
+                        <td>2*bet</td>
+                        <td>5*bet</td>
+                        <td>1000*bet</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script src="sm.js"></script>
+</body>
+</html>

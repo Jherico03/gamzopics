@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rock Paper Scissors - Gamzo</title>
+  <link rel="icon" type="image/x-icon" href="G-removebg-preview.png" />
+  <link rel="stylesheet" href="rps.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" />
+</head>
+<body>
+  <header class="game-header">
+    <button id="quitButton">Back to Home</button>
+    <div class="money-display">Money: <img src="G-removebg-preview.png" alt="coin" class="coin-icon" /> <span id="userBalance">100</span></div>
+  </header>
+
+  <main class="rps-container">
+    <div class="message">CHOOSE YOUR MOVE AND PLACE A BET</div>
+    <div class="message">YOU ARE THE PLAYER</div>
+
+    <div class="bet-section">
+      <input type="number" id="betAmount" placeholder="Enter your bet" min="1" />
+    </div>
+    
+    <div class="images">
+      <div class="computer">
+        <img src="stoneComputer.png" alt="Computer Choice" />
+      </div>
+      <div class="player">
+        <img src="stonePlayer.png" alt="Player Choice" />
+      </div>
+    </div>
+
+    <div class="points">
+      COMPUTER <span class="computerPoints">0</span> / <span class="playerPoints">0</span> PLAYER
+    </div>
+
+    <div class="options">
+      <button type="button">STONE</button>
+      <button type="button">PAPER</button>
+      <button type="button">SCISSORS</button>
+    </div>
+    
+    <!-- Notification Section -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Multiplier Table -->
+    <div id="multiplierTable" class="multiplier-table">
+      <h3>Multiplier Table</h3>
+      <table>
+        <tr>
+          <th>Win Condition</th>
+          <th>Multiplier</th>
+        </tr>
+        <tr>
+          <td>First Win</td>
+          <td id="firstWinMultiplier">1x</td>
+        </tr>
+        <tr>
+          <td>Consecutive Wins (x2)</td>
+          <td id="consecutiveWinMultiplier">2x</td>
+        </tr>
+        <tr>
+          <td>Lose Streak (x0.5)</td>
+          <td id="loseStreakMultiplier">0.5x</td>
+        </tr>
+      </table>
+    </div>
+  </main>
+
+  <script src="rps.js"></script>
+</body>
+</html>

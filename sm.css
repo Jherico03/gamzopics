@@ -1,0 +1,218 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
+}
+
+body {
+  background-color: #141414;
+  color: #e1e1e1;
+  height: 100vh;
+  overflow: hidden;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  padding: 0 30px;
+  background-color: #1a1a1a;
+  border-bottom: 2px solid #333;
+}
+
+.header-center span {
+  font-size: 20px;
+  margin: 0 10px;
+}
+
+.header-center i {
+  font-style: normal;
+  font-weight: bold;
+  color: #ff6600;
+}
+
+.header-right button {
+  background-color: #ff6600;
+  border: none;
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.header-right button:hover {
+  background-color: #cc5200;
+}
+
+main {
+  display: flex;
+  height: calc(100vh - 60px);
+}
+
+.s-game {
+  width: 70%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.s-btns {
+  width: 30%;
+  background-color: #1f1f1f;
+  border-left: 2px solid #333;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.c-game {
+  border: 4px solid #ff6600;
+  border-radius: 8px;
+  padding: 10px;
+  background-color: #222;
+  box-shadow: 0 0 10px rgba(255, 102, 0, 0.4);
+}
+
+#line,
+.line-1,
+.line-2,
+.line-3 {
+  font-weight: bold;
+  font-size: 14px;
+  position: absolute;
+  color: #ff6600;
+}
+
+.line.left {
+  left: -24px;
+}
+
+.line.right {
+  right: -24px;
+}
+
+.line-1 {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.line-2 {
+  top: 15%;
+}
+
+.line-3 {
+  bottom: 15%;
+}
+
+#game-area {
+  width: 800px;
+  height: 480px;
+  background-color: #141414;
+  overflow: hidden;
+  display: flex;
+  box-shadow: inset 0 0 20px rgba(255, 102, 0, 0.4);
+  border-radius: 6px;
+}
+
+.c-column {
+  width: 20%;
+  border-left: 1px solid #333;
+  position: relative;
+}
+
+.c-column:last-child {
+  border-right: 1px solid #333;
+}
+
+.column {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+}
+
+.column div {
+  height: 160px;
+  border: 2px solid #ff6600;
+  background-color: #1c1c1c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.column div i {
+  font-size: 70px;
+}
+
+.bg {
+  background-color: #333;
+  border-color: #ff6600;
+}
+
+.c-btn {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.c-btn button {
+  background-color: #ff6600;
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 20px;
+  padding: 20px;
+  width: 100px;
+  height: 100px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#btn-spin {
+  width: 130px;
+  height: 130px;
+}
+
+.c-btn button:hover {
+  background-color: #cc5200;
+}
+
+table {
+  margin: 20px auto 0;
+  width: 100%;
+  color: #fff;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+td {
+  border: 1px solid #444;
+  padding: 6px 10px;
+  text-align: center;
+}
+
+td:first-child {
+  font-weight: bold;
+}
+
+input[type="number"] {
+    background-color: #2a2a2a;
+    border: 1px solid #444;
+    color: #fff;
+    border-radius: 4px;
+}
+
+.bg {
+  background-color: yellow;
+  border-radius: 30px;
+  box-shadow: 0 0 20px 5px gold;
+  transition: background-color 0.3s ease;
+}
+
+#money-icon {
+  width: 30px; /* Adjust this to the size of the image */
+  height: 30px; /* Maintain aspect ratio of the icon */
+  vertical-align: middle; /* This makes sure the icon aligns vertically with the text */
+  margin-left: 5px; /* Space between the text and the icon */
+}

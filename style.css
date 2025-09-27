@@ -1,0 +1,717 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body & Font */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #141414;
+    color: #e1e1e1;
+}
+
+a {
+    text-decoration: none;
+    color: #ff6600;
+}
+
+h1, h2, h3 {
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Header */
+/* Flexbox layout for the header */
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #141414;
+    position: fixed; /* Fix the navbar at the top */
+    top: 0; /* Position it at the top */
+    left: 0;
+    width: 100%; /* Ensure it spans the full width */
+    z-index: 1000; /* Ensure it's above other content */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Optional: add shadow for better visibility */
+}
+
+body {
+    padding-top: 80px; /* Add space to the top so the content doesn't get hidden behind the fixed navbar */
+}
+
+.nav-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* Auth buttons */
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.auth-btn {
+    background-color: #ff6600;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.authh-btn {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.auth-btn:hover {
+    background-color: #cc5200;
+}
+
+
+header .logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: white
+}
+
+.logo-zo{
+    color: #ff6600;
+}
+
+
+/* Search Bar */
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #222;
+    border-radius: 25px;
+    overflow: hidden;
+    padding: 5px 10px;
+    border: 1px solid #444;
+}
+
+.search-bar input[type="text"] {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    padding: 10px;
+    width: 200px;
+    font-size: 16px;
+}
+
+.search-bar button {
+    background-color: #ff6600;
+    border: none;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-left: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.search-bar button:hover {
+    background-color: #cc5200;
+}
+
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    color: white;
+    margin-top: -100px;
+    margin-bottom: -150px;
+    
+}
+
+.hero-link {
+    display: inline-block;
+}
+
+.hero-image {
+    width: 750px;
+    height: auto;
+    animation: fadeInOut 6s infinite;
+    cursor: pointer;
+    margin-top: -30px;
+}
+
+
+/* Fade in/out keyframes */
+@keyframes fadeInOut {
+    0%, 100% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+
+
+.hero .btn {
+    background-color: #ff6600;
+    color: white;
+    padding: 18px 40px;
+    border-radius: 30px;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease;
+}
+
+.hero .btn:hover {
+    background-color: #cc5200;
+}
+
+/* Games Section */
+.games {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.games h2 {
+    font-size: 48px;
+    margin-bottom: 50px;
+    color: #ff6600;
+}
+
+.game-cards {
+    display: flex;
+    gap: 10px;
+}
+
+.game-card {
+    width: 285px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.game-card::after {
+    content: attr(data-title);
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(255, 127, 14, 0.888);
+    color: #fff;
+    padding: 10px 12px;
+    border-radius: 5px;
+    font-size: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.game-card:hover::after {
+    opacity: 1;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+}
+
+.game-card img {
+    width: 100%;
+    height: 200px; /* Uniform height */
+    object-fit: cover; /* Ensures image covers the box without distortion */
+    border-radius: 30px;
+    margin-bottom: 15px;
+}
+
+.game-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #ff6600;
+}
+
+.game-card p {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #ddd;
+}
+
+.game-card .btn {
+    background-color: #ff6600;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    transition: background-color 0.3s ease;
+}
+
+.game-card .btn:hover {
+    background-color: #cc5200;
+}
+
+
+/* Footer */
+footer {
+    background-color: #111;
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+    margin-top: 60px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+
+/* Responsive Design */
+
+/* Tablets and below */
+@media (max-width: 992px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .search-bar {
+        width: 100%;
+        margin-top: 10px;
+        justify-content: space-between;
+    }
+
+    .search-bar input[type="text"] {
+        width: 70%;
+    }
+
+    .search-bar button {
+        flex: 1;
+        margin-left: 10px;
+    }
+
+    .hero-image {
+        width: 100%;
+        max-width: 90%;
+    }
+
+    .game-cards {
+        justify-content: center;
+    }
+
+    .game-card {
+        width: 45%;
+        margin-bottom: 20px;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 600px) {
+    .game-card {
+        width: 100%;
+    }
+
+    .hero {
+        padding: 60px 10px;
+        margin-top: -100px;
+        margin-bottom: -100px;
+    }
+
+    .games h2 {
+        font-size: 32px;
+    }
+
+    .search-bar input[type="text"] {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .search-bar button {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    header {
+        padding: 10px 20px;
+    }
+
+    header .logo {
+        font-size: 24px;
+    }
+}
+
+/* Modal Container */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 999; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0, 0, 0, 0.7); 
+}
+
+/* Modal Content Box */
+.modal-content {
+    background-color: #1e1e1e;
+    margin: 10% auto;
+    padding: 30px;
+    border: 1px solid #444;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 10px;
+    color: white;
+    box-sizing: border-box;
+}
+
+/* Close Button */
+.close {
+    color: #ff6600;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.3s ease;
+}
+
+.close:hover {
+    color: #cc5200;
+}
+
+/* Form Inputs */
+.modal-content input[type="text"],
+.modal-content input[type="password"],
+.modal-content input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: #2e2e2e;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/* Form Button */
+.modal-content button {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff6600;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 16px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.modal-content button:hover {
+    background-color: #cc5200;
+}
+
+/* Links inside modal */
+.modal-content a {
+    color: #ff6600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-content a:hover {
+    text-decoration: underline;
+}
+
+/* Paragraph inside modal */
+.modal-content p {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+/* Optional: Highlight inputs on focus */
+.modal-content input[type="text"]:focus,
+.modal-content input[type="password"]:focus,
+.modal-content input[type="email"]:focus {
+    outline: none;
+    box-shadow: 0 0 5px #ff6600;
+}
+    
+
+/* Horn Message Styling with Border */
+.horn-message {
+    font-size: 20px;
+    color: #ff6600;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid #ff6600;
+    border-radius: 10px;
+    padding: 12px 25px;
+    background-color: #1a1a1a;
+    margin: 20px auto;
+
+    box-shadow:
+        0 0 5px #ff6600,
+        0 0 10px #ff6600,
+        0 0 20px #ff6600;
+
+    overflow: hidden;
+}
+
+/* Horn Icon (glow bounce effect) */
+.horn-icon {
+    font-size: 28px;
+    color: yellow;
+    animation: horn-beat 1s infinite;
+}
+
+/* Sliding text from right loop */
+.horn-text {
+    display: inline-block;
+    animation: slideInRight 4s ease-in-out infinite;
+    white-space: nowrap;
+}
+
+@keyframes horn-beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.5); }
+}
+
+/* Slide in from right, loop */
+@keyframes slideInRight {
+    0% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    30% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    70% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+.user-panel {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: white;
+}
+
+.user-panel span {
+    font-size: 16px;
+}
+
+.user-panel button {
+    background-color: #ff6600;
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.user-panel button:hover {
+    background-color: #cc5200;
+}
+
+/* Admin Panel Styles */
+.admin-dashboard {
+    padding: 50px 20px;
+    color: white;
+}
+
+.admin-dashboard h1 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: wheat;
+}
+
+.admin-dashboard section {
+    margin-bottom: 30px;
+}
+
+.admin-dashboard table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.admin-dashboard table th,
+.admin-dashboard table td {
+    padding: 12px;
+    border: 1px solid #444;
+}
+
+.admin-dashboard table th {
+    background-color: #333;
+}
+
+.admin-dashboard table td {
+    background-color: #222;
+}
+
+.admin-dashboard table button {
+    background-color: #ff6600;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    color: white;
+}
+
+.admin-dashboard table button:hover {
+    background-color: #cc5200;
+}
+
+.statistics-card {
+    background-color: #1e1e1e;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.statistics-card h3 {
+    color: #ff6600;
+}
+
+.update-game-info form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.update-game-info form input,
+.update-game-info form textarea,
+.update-game-info form select {
+    padding: 10px;
+    background-color: #222;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 5px;
+}
+
+.update-game-info form button {
+    background-color: #ff6600;
+    padding: 12px;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.update-game-info form button:hover {
+    background-color: #cc5200;
+}
+
+/* Most Played Game Section */
+.most-played-game {
+    padding: 20px;
+    background-color: #2c2c2c;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    text-align: center; /* Center align the heading */
+}
+
+.most-played-game h2 {
+    font-size: 28px;
+    color: #ff6600;
+    margin-bottom: 15px;
+}
+
+/* Container for Cards */
+.statistics-container {
+    display: flex;
+    justify-content: center; /* Center the cards horizontally */
+    gap: 20px; /* Add space between cards */
+    flex-wrap: wrap; /* Allow cards to wrap on smaller screens */
+}
+
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 5px #ff6600, 0 0 10px #ff6600;
+    }
+    50% {
+        box-shadow: 0 0 20px #ff6600, 0 0 40px #ff6600;
+    }
+    100% {
+        box-shadow: 0 0 5px #ff6600, 0 0 10px #ff6600;
+    }
+}
+
+.highlight-card {
+    outline: 3px solid #ff6600;
+    border-radius: 30px;
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.tap-coin-section {
+    text-align: center;
+    margin-top: 50px;
+    padding: 40px 20px;
+    background-color: #1a1a1a;
+    border-radius: 20px;
+    box-shadow: 0 0 15px #ff6600;
+}
+
+.tap-coin-section h2 {
+    color: #ff6600;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.coin-hugger-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Wrapper for the coin hugger image */
+.coin-hugger-wrapper {
+    border: 5px solid #ff6600; /* Same border size as before */
+    padding: 20px;
+    border-radius: 50%;
+    display: inline-block;
+    width: 200px; /* Keep the size of the border */
+    height: 200px; /* Keep the size of the border */
+    overflow: hidden; /* Ensure the image fits inside the border */
+    position: relative;
+}
+
+#coinHugger {
+    width: 25%; /* Image will take up the full width of the wrapper */
+    height: 25%; /* Image will take up the full height of the wrapper */
+    object-fit: contain; /* Ensures the image keeps its aspect ratio */
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#coinHugger:active {
+    transform: scale(1.1);
+}
+
+.coin-earned {
+    font-size: 18px;
+    color: white;
+}
+
+
+

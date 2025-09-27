@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dice Game</title>
+  <link rel="icon" type="image/x-icon" href="DICE-removebg-preview.png">
+  <style>
+    body {
+      background-color: #141414;
+      margin: 0;
+      font-family: "Indie Flower", cursive;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      color: #ff6600;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 80%;
+      height: 80%;
+    }
+
+    h1 {
+      font-family: "Lobster", cursive;
+      text-shadow: 5px 0 #232931;
+      font-size: 4.5rem;
+      color: #ff6600;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .quit-btn {
+      background: #ff6600;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1.2rem;
+      border-radius: 5px;
+      cursor: pointer;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+    }
+
+    .game-left {
+      width: 55%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .dice-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    .dice {
+      text-align: center;
+      margin: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .img1, .img2 {
+      width: 100px; /* Fixed size for dice */
+      height: 100px;
+    }
+
+    .right-side {
+      width: 40%;
+      padding-left: 30px;
+      padding-right: 30px;
+      text-align: left;
+      border-left: 2px solid #ff6600;
+    }
+
+    select, input[type="number"] {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 2px solid #ff6600;
+      color: #ff6600;
+    }
+
+    .multiplier-table {
+      margin-top: 20px;
+      color: #fff;
+      text-align: left;
+    }
+
+    .multiplier-table th, .multiplier-table td {
+      padding: 8px;
+      text-align: center;
+      border: 1px solid #ff6600;
+    }
+
+    .bottom {
+      padding-top: 30px;
+    }
+
+    .notification {
+      font-size: 1.5rem;
+      color: white;
+      margin-top: 20px;
+    }
+
+    .form-group {
+      margin: 20px 0;
+    }
+
+    .btn {
+      background: #ff6600;
+      border-radius: 7px;
+      color: white;
+      font-size: 30px;
+      padding: 16px 25px;
+      text-decoration: none;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    .coin-icon {
+  width: 28px; /* Adjust based on your image size */
+  height: 28px; /* Adjust based on your image size */
+  vertical-align: middle; /* Align the coin image with the text */
+  margin-right: 5px; /* Space between the icon and text */
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="quit-btn" onclick="quitGame()">Back to Game</button>
+    <div class="game-left">
+      <h1>Let's Play</h1>
+      <div class="dice-container">
+        <div class="dice">
+          <p class="Player1">Player1</p>
+          <img src="dice6.png" alt="dice 6" class="img1" />
+        </div>
+        <div class="dice">
+          <p class="Player2">Player2</p>
+          <img src="dice6.png" alt="dice 6" class="img2" />
+        </div>
+      </div>
+      <div class="bottom">
+        <button type="button" class="btn" onclick="rollTheDice()">Roll The Dice</button>
+      </div>
+    </div>
+
+    <div class="right-side">
+      <p>Money: <img src="G-removebg-preview.png" alt="coin" class="coin-icon" /> <span id="money">100</span></p>
+
+
+      <div class="form-group">
+        <label for="betAmount">Enter Bet Amount:</label>
+        <input type="number" id="betAmount" min="1" max="100" value="10" />
+      </div>
+
+      <div class="form-group">
+        <label for="betPlayer">Bet on Player:</label>
+        <select id="betPlayer">
+          <option value="player1">Player 1</option>
+          <option value="player2">Player 2</option>
+        </select>
+      </div>
+
+      <div class="multiplier-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Multiplier</th>
+              <th>Roll Range</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2x</td>
+              <td>1-2</td>
+            </tr>
+            <tr>
+              <td>3x</td>
+              <td>3-4</td>
+            </tr>
+            <tr>
+              <td>4x</td>
+              <td>5-6</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="notification" id="notification"></div>
+    </div>
+  </div>
+
+  <script>
+        let player1 = "Player1";
+    let player2 = "Player2";
+    let money = 100; // Global money (shared balance)
+    let betAmount = 10;
+    let betOnPlayer = 'player1';
+
+    // Function to update balance
+    function updateBalance() {
+      document.getElementById("money").innerHTML = money;  // Update displayed balance
+      localStorage.setItem('userBalance', money);  // Optionally store balance in localStorage for persistence across pages
+    }
+
+    // Call this function when the dice is rolled
+    function rollTheDice() {
+      betAmount = parseInt(document.getElementById('betAmount').value);
+      betOnPlayer = document.getElementById('betPlayer').value;
+
+      // Check if the player has enough money to place the bet
+      if (betAmount > money) {
+        alert("You don't have enough money!");
+        return;
+      }
+
+      let diceNum1 = document.querySelector(".img1");
+      let diceNum2 = document.querySelector(".img2");
+
+      diceNum1.setAttribute("src", "diceroll.gif");
+      diceNum2.setAttribute("src", "diceroll.gif");
+
+      document.getElementById("notification").innerHTML = ''; // Clear previous results
+
+      // Deduct bet from money before rolling the dice
+      money -= betAmount;
+      updateBalance();  // Update balance UI
+
+      setTimeout(() => {
+        let randomNumber1 = Math.floor(Math.random() * 6) + 1;
+        let randomNumber2 = Math.floor(Math.random() * 6) + 1;
+
+        diceNum1.setAttribute("src", "dice" + randomNumber1 + ".png");
+        diceNum2.setAttribute("src", "dice" + randomNumber2 + ".png");
+
+        let winner = '';
+
+        if (randomNumber1 === randomNumber2) {
+          winner = 'Draw!';
+        } else if (randomNumber1 < randomNumber2) {
+          winner = player2 + " WINS!";
+        } else {
+          winner = player1 + " WINS!";
+        }
+
+        let multiplier = 1;
+        if (randomNumber1 <= 2 && betOnPlayer === 'player1') multiplier = 2;
+        else if (randomNumber1 >= 3 && randomNumber1 <= 4 && betOnPlayer === 'player1') multiplier = 3;
+        else if (randomNumber1 >= 5 && betOnPlayer === 'player1') multiplier = 4;
+
+        if (winner.includes("WINS")) {
+          if (betOnPlayer === 'player1' && winner === player1 + " WINS!") {
+            money += betAmount * multiplier;
+            document.getElementById("notification").innerHTML = `You Win! You earned $${betAmount * multiplier}`;
+          } else if (betOnPlayer === 'player2' && winner === player2 + " WINS!") {
+            money += betAmount * multiplier;
+            document.getElementById("notification").innerHTML = `You Win! You earned $${betAmount * multiplier}`;
+          } else {
+            // Player lost, do not add money
+            document.getElementById("notification").innerHTML = `You Lose! You lost $${betAmount}`;
+          }
+        } else {
+          document.getElementById("notification").innerHTML = winner;
+        }
+
+        // Update balance UI
+        updateBalance();
+      }, 2500); // Simulate a delay for the dice roll
+    }
+
+    // Quit game function
+    function quitGame() {
+      if (confirm("Are you sure you want to quit?")) {
+        window.location.href = "index.html"; // or window.close() in Electron-style apps
+      }
+    }
+
+    // Load balance from localStorage on page load (optional persistence across sessions)
+    window.onload = function() {
+      const savedBalance = localStorage.getItem('userBalance');
+      if (savedBalance) {
+        money = parseInt(savedBalance);
+        updateBalance();
+      }
+    }
+    
+    function quitGame() {
+      if (confirm("Are you sure you want to quit?")) {
+        window.location.href = "userdashboard.html"; // or window.close() in Electron-style apps
+      }
+    }
+  </script>
+</body>
+</html>

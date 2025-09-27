@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="head-removebg-preview.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <link rel="stylesheet" href="coinflip.css">
+    <title>Heads or Tails</title>
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-left">
+            <i class="fas fa-power-off quit-icon">Back to Home</i> 
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification" class="notification hidden"></div>
+
+    <div class="container">
+        <div class="imgs">
+            <img class="face" src="G-removebg-preview.png" alt="">
+            <img class="back" src="gtt.png" alt="">
+        </div>
+
+        <div class="scores">
+            <span class="faceS"></span>
+            <span class="backS"></span>
+        </div>
+
+        <div class="betting">
+            <label>Bet Amount: 
+                <input type="number" class="bet-amount" min="1" value="10">
+            </label>
+            <div class="choice">
+                <label><input type="radio" name="guess" value="heads" checked> Heads</label>
+                <label><input type="radio" name="guess" value="tails"> Tails</label>
+            </div>
+            <div class="balance">
+                Balance: 
+                <img src="G-removebg-preview.png" alt="Coin Icon" class="coin-icon">
+                <span id="balanceText">$100</span>
+            </div>
+        </div>
+
+        <div class="options">
+            <button class="flip">Flip Coin</button>
+            <button class="reset">Reset</button>
+        </div>
+    </div>
+
+    <!-- Multiplier Table Below the Notification -->
+    <div class="multiplier-table">
+        <h3>Multiplier Table</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Bet Amount</th>
+                    <th>Multiplier</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-amount="10" data-multiplier="1">
+                    <td>$10</td>
+                    <td>1x</td>
+                </tr>
+                <tr data-amount="20" data-multiplier="2">
+                    <td>$20</td>
+                    <td>2x</td>
+                </tr>
+                <tr data-amount="50" data-multiplier="5">
+                    <td>$50</td>
+                    <td>5x</td>
+                </tr>
+                <tr data-amount="100" data-multiplier="10">
+                    <td>$100</td>
+                    <td>10x</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const flip = document.querySelector('.flip'),
+            reset = document.querySelector('.reset');
+        const imgs = document.querySelector('.imgs');
+        const coin = new Audio("https://dl.dropbox.com/s/jatksxap32j6b9d/coin-drop.mp3?dl=0");
+
+        const faceS = document.querySelector('.faceS'),
+            backS = document.querySelector('.backS');
+        const betAmountInput = document.querySelector('.bet-amount');
+        const balanceDisplay = document.querySelector('.balance');
+        const guessInputs = document.querySelectorAll('input[name="guess"]');
+        const notification = document.getElementById('notification');
+        const balanceText = document.getElementById('balanceText'); // To update balance text
+
+        let headS = 0,
+            tailS = 0,
+            balance = 100;
+
+        const multipliers = {
+            10: 1,
+            20: 2,
+            50: 5,
+            100: 10
+        };
+
+        // Load balance from localStorage on page load (optional persistence across sessions)
+        window.onload = function() {
+            const savedBalance = localStorage.getItem('userBalance');
+            if (savedBalance) {
+                balance = parseInt(savedBalance);
+                updateBalanceDisplay();
+            }
+        };
+
+        // Update balance and save to localStorage
+        function updateBalanceDisplay() {
+            balanceText.innerHTML = `$${balance}`;
+            localStorage.setItem('userBalance', balance);
+        }
+
+        // Main game logic for flipping the coin
+        flip.addEventListener("click", () => {
+            const bet = parseInt(betAmountInput.value);
+            const guess = document.querySelector('input[name="guess"]:checked').value;
+
+            if (bet > balance || bet <= 0 || !multipliers[bet]) {
+                alert("Invalid bet amount!");
+                return;
+            }
+
+            let i = Math.floor(Math.random() * 2);
+            const result = i ? "heads" : "tails";
+
+            imgs.style.animation = "none";
+            setTimeout(() => coin.play(), 100);
+
+            setTimeout(() => {
+                if (result === "heads") {
+                    imgs.style.animation = "spin-heads 4s forwards";
+                    headS++;
+                } else {
+                    imgs.style.animation = "spin-tails 4s forwards";
+                    tailS++;
+                }
+            }, 100);
+
+            setTimeout(() => {
+                const multiplier = multipliers[bet];
+                let notificationMessage = '';
+                let amount = 0;
+
+                if (guess === result) {
+                    balance += bet * multiplier;  // Win with multiplier
+                    amount = bet * multiplier;
+                    notificationMessage = `You won $${amount}`;
+                } else {
+                    balance -= bet;  // Loss without multiplier
+                    amount = bet;
+                    notificationMessage = `You lost $${amount}`;
+                }
+
+                updateStats();
+                updateBalanceDisplay();
+                showNotification(notificationMessage);
+            }, 3000);
+
+            disableBtn();
+        });
+
+        // Reset the game
+        reset.addEventListener("click", () => {
+            headS = 0;
+            tailS = 0;
+            balance = 100;
+            updateBalanceDisplay();
+            initialisation();
+            notification.classList.add('hidden');
+        });
+
+        // Update stats for heads and tails count
+        function initialisation() {
+            faceS.innerHTML = `Heads: ${headS}`;
+            backS.innerHTML = `Tails: ${tailS}`;
+        }
+
+        // Update head and tail stats after each flip
+        function updateStats() {
+            faceS.innerHTML = `Heads: ${headS}`;
+            backS.innerHTML = `Tails: ${tailS}`;
+        }
+
+        // Disable the flip button temporarily
+        function disableBtn() {
+            flip.disabled = true;
+            setTimeout(() => {
+                flip.disabled = false;
+            }, 3000);
+        }
+
+        // Show notifications
+        function showNotification(message) {
+            notification.textContent = message;
+            notification.classList.remove('hidden');
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+                notification.classList.add('hidden');
+            }, 3000); // Hide after 3 seconds
+        }
+
+        // Quit game logic
+        const quitIcon = document.querySelector('.quit-icon');
+        quitIcon.addEventListener("click", () => {
+            const confirmQuit = confirm("Are you sure you want to quit the game?");
+            if (confirmQuit) {
+                window.location.href = "userdashboard.html"; // Change this to your target HTML page
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Gamzo</title>
+    <link rel="icon" type="image/x-icon" href="G-removebg-preview.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        
+        <div class="logo">
+            <span class="logo-gam">Gam</span><span class="logo-zo">zo</span>
+        </div>
+
+        <div class="nav-center">
+            <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search games...">
+    <button type="submit" id="searchBtn">Search</button>
+</div>
+  
+        </div>
+
+       <div class="auth-buttons">
+    <button class="auth-btn">Login</button>
+    <button class="auth-btn">Register</button>
+</div>
+
+<div class="user-panel" style="display: none;">
+    <span id="welcomeUser">Welcome, <strong>User</strong></span>
+    <span>Balance: <strong id="userBalance">0</strong> coins</span>
+    <button id="logoutBtn">Logout</button>
+</div>
+
+        
+    </header>
+
+ <!-- Login Modal -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <span class="close" data-modal="loginModal">&times;</span>
+    <h2>Login</h2>
+    <form>
+      <input type="text" placeholder="Username" required><br>
+      <input type="password" placeholder="Password" required><br>
+      <a href="#" style="color: #ff6600; font-size: 14px; display: block; margin: 10px 0;">Forgot password?</a>
+      <button type="submit">Login</button>
+    </form>
+    <p style="margin-top: 15px; font-size: 14px; color: #ccc;">
+      Don't have an account? <a href="#" id="switchToRegister" style="color: #ff6600;">Create an account</a>
+    </p>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div id="registerModal" class="modal">
+  <div class="modal-content">
+    <span class="close" data-modal="registerModal">&times;</span>
+    <h2>Register</h2>
+    <form id="registerForm">
+  <input type="text" name="username" placeholder="Username" required>
+  <input type="email" name="email" placeholder="Email" required>
+  <input type="password" name="password" placeholder="Password" required>
+  <input type="password" name="confirmPassword" placeholder="Confirm Password" required>
+  <button type="submit">Register</button>
+</form>
+
+    <p style="margin-top: 15px; font-size: 14px; color: #ccc;">
+      Already have an account? <a href="#" id="switchToLogin" style="color: #ff6600;">Login here</a>
+    </p>
+  </div>
+</div>
+
+    <section class="hero">
+        <a href="#games" class="hero-link">
+            <img src="GAMZOOO-removebg-preview.png" alt="Hero Image" class="hero-image">
+        </a>
+    </section>
+
+ <section id="games" class="games">
+    <h2>Popular Games</h2>
+    
+    <!-- Horn Message -->
+    <div class="horn-message">
+    <span class="horn-icon">&#128227;</span>
+    <span class="horn-text">Big Wins Await! Try our latest games and test your luck!</span>
+</div>
+    
+        <div class="game-cards">
+    <a href="#" class="game-card" data-title="Slot Machine" data-game="sm">
+        <img src="SLOTMACHINE.jpg" alt="Slot Game">
+    </a>
+    <a href="#" class="game-card" data-title="Horse racing" data-game="hm">
+        <img src="HORSE RACING.webp" alt="Horse Racing Game">
+    </a>
+    <a href="#" class="game-card" data-title="Rock Paper Scissors" data-game="rps">
+        <img src="RPS GAME.webp" alt="Rock Paper Scissors Game">
+    </a>
+    <a href="#" class="game-card" data-title="Coin Flip" data-game="coinflip">
+        <img src="COIN GAME.webp" alt="Coin Game">
+    </a>
+    <a href="#" class="game-card" data-title="Dice" data-game="dice">
+        <img src="DICE GAME1.jpg" alt="Dice Game">
+    </a>
+</div>
+</div>
+
+<!-- Second row: ptsc and thimble -->
+<div class="game-cards second-row">
+     <a href="#" class="game-card" data-title="Guess The Coin" data-game="gtc">
+        <img src="GTC.png" alt="Guess The COin">
+    </a>
+    <a href="#" class="game-card" data-title="Thimble" data-game="thimble">
+        <img src="THIMBLES GAME.jpg" alt="Thimble">
+    </a>
+</div>
+    </section>
+<!-- Tap to Earn Coins Section -->
+<div class="tap-coin-section">
+    <h2>Tap with your Pickaxe to Earn Coins!</h2>
+    <div class="coin-hugger-container">
+        <!-- Pickaxe Image that follows the mouse -->
+        <img src="axes-removebg-preview.png" alt="Pickaxe" id="pickaxe">
+        
+        <!-- Coin Hugger that gets tapped -->
+        <img src="Tapp.png" alt="Coin Hugger" id="coinHugger">
+        
+        <p class="coin-earned">Coins Earned: <span id="earnedCoins">0</span></p>
+    </div>
+</div>
+
+    <footer>
+        <p>&copy; 2025 Gamzo. All rights reserved.</p>
+    </footer>
+    
+<script>
+// Modal logic
+const loginModal = document.getElementById("loginModal");
+const registerModal = document.getElementById("registerModal");
+const authButtons = document.querySelectorAll(".auth-btn");
+const closeButtons = document.querySelectorAll(".close");
+
+// Show Login
+authButtons[0].addEventListener("click", () => {
+  loginModal.style.display = "block";
+});
+
+// Show Register
+authButtons[1].addEventListener("click", () => {
+  registerModal.style.display = "block";
+});
+
+// Close buttons
+closeButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const modalId = btn.getAttribute("data-modal");
+    document.getElementById(modalId).style.display = "none";
+  });
+});
+
+// Outside click closes modals
+window.addEventListener("click", function (event) {
+  if (event.target === loginModal) {
+    loginModal.style.display = "none";
+  }
+  if (event.target === registerModal) {
+    registerModal.style.display = "none";
+  }
+});
+
+// Switch between modals
+document.getElementById("switchToRegister").addEventListener("click", (e) => {
+  e.preventDefault();
+  loginModal.style.display = "none";
+  registerModal.style.display = "block";
+});
+
+document.getElementById("switchToLogin").addEventListener("click", (e) => {
+  e.preventDefault();
+  registerModal.style.display = "none";
+  loginModal.style.display = "block";
+});
+
+// Login Logic
+const adminCredentials = {
+  username: "admin",
+  password: "admin123"  // Replace with a more secure password in a real scenario
+};
+
+// Login Logic - updated to handle Admin login
+document.querySelector("#loginModal form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  
+  const username = e.target.querySelector('input[type="text"]').value.trim();
+  const password = e.target.querySelector('input[type="password"]').value;
+
+  // Check if the username and password match the admin credentials
+  if (username === adminCredentials.username && password === adminCredentials.password) {
+    // If it matches, redirect to the admin dashboard
+    localStorage.setItem('loggedInUser', JSON.stringify({ username, role: 'admin' }));
+    window.location.href = 'admin.html'; // Your admin panel page
+  } else {
+    try {
+      // Send the login request to the server for normal user authentication
+      const response = await fetch('http://localhost:3000/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await response.json();
+      
+      // After login success and redirection, update the welcome message
+if (data.message === "Login successful") {
+  // Save user info to localStorage
+  localStorage.setItem('loggedInUser', JSON.stringify(data.user));
+
+  // Redirect to user dashboard
+  window.location.href = 'userdashboard.html';
+}
+ else {
+        alert(data.message || "Invalid username or password.");
+      }
+    } catch (err) {
+      alert("Error connecting to server.");
+      console.error(err);
+    }
+  }
+});
+
+
+document.getElementById('registerForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const form = e.target;
+  const username = form.username.value.trim();
+  const email = form.email.value.trim();
+  const password = form.password.value;
+  const confirmPassword = form.confirmPassword.value;
+
+  if (password !== confirmPassword) { 
+    alert("Passwords do not match!");
+    return;
+  }
+
+  try {
+   const response = await fetch('http://localhost:3000/register', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ username, email, password })
+});
+
+    const data = await response.json();
+
+    if (data.message === "User registered successfully") {
+      alert("Registration successful! You can now log in.");
+      form.reset();
+      // Close register modal and open login modal if you want
+      document.getElementById('registerModal').style.display = 'none';
+      document.getElementById('loginModal').style.display = 'block';
+    } else {
+      alert(data.message || "Registration failed");
+    }
+  } catch (err) {
+    alert("Error connecting to server.");
+    console.error(err);
+  }
+});
+
+
+// Admin Panel Redirection Logic (only if user is logged in)
+if (window.location.href.includes("admin.html")) {
+  const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+
+  if (!loggedInUser) {
+    window.location.href = "index.html"; // Redirect to homepage if not logged in
+  }
+}
+
+// Admin Logout
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  localStorage.removeItem('loggedInUser');
+  window.location.href = "index.html"; // Redirect to homepage after logout
+});
+
+document.getElementById("searchBtn").addEventListener("click", () => {
+    const query = document.getElementById("searchInput").value.trim().toLowerCase();
+    const gameCards = document.querySelectorAll(".game-card");
+
+    let found = false;
+
+    // Remove previous highlights
+    gameCards.forEach(card => card.classList.remove("highlight-card"));
+
+    gameCards.forEach(card => {
+        const title = card.getAttribute("data-title").toLowerCase();
+        if (title.includes(query)) {
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+            card.classList.add("highlight-card"); // This stays
+            found = true;
+        }
+    });
+
+    if (!found) {
+        alert("Game not found.");
+    }
+});
+let earnedCoins = 0;
+
+document.getElementById("coinHugger").addEventListener("click", () => {
+    earnedCoins += 1;
+    document.getElementById("earnedCoins").textContent = earnedCoins;
+
+    // If user is logged in, add coins to their balance
+    const user = JSON.parse(localStorage.getItem('loggedInUser'));
+    if (user) {
+        let currentBalance = parseInt(document.getElementById("userBalance").textContent);
+        currentBalance += 1;
+        document.getElementById("userBalance").textContent = currentBalance;
+    }
+});
+// Select all game cards
+const gameCards = document.querySelectorAll('.game-card');
+
+// Add click event listener to each game card
+gameCards.forEach(card => {
+  card.addEventListener('click', (e) => {
+    e.preventDefault(); // Prevent default link behavior
+
+    // Open the registration modal when a game card is clicked
+    registerModal.style.display = "block"; 
+  });
+});
+
+// Existing modal closing logic
+closeButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const modalId = btn.getAttribute("data-modal");
+    document.getElementById(modalId).style.display = "none";
+  });
+});
+
+// Close modals if clicked outside
+window.addEventListener("click", function (event) {
+  if (event.target === loginModal) {
+    loginModal.style.display = "none";
+  }
+  if (event.target === registerModal) {
+    registerModal.style.display = "none";
+  }
+});
+
+</script>
+</body>
+</html>

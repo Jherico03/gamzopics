@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Roboto', sans-serif;
+    background: #121212; /* Dark background to match modern themes */
+    color: white;
+}
+
+.container {
+    background: #333; /* Dark container for contrast */
+    border-radius: 10px;
+    width: 400px;
+    padding: 30px;
+    perspective: 300px;
+    box-shadow: 15px 30px 35px rgba(0, 0, 0, 0.1);
+}
+
+.imgs {
+    height: 170px;
+    width: 160px;
+    position: relative;
+    margin: 32px auto;
+    transform-style: preserve-3d;
+}
+
+.imgs img {
+    width: 160px;
+}
+
+.face,
+.back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+}
+
+.back {
+    transform: rotateX(180deg);
+}
+
+.scores {
+    display: flex;
+    justify-content: space-around;
+    font-weight: 500;
+    padding: 20px;
+    margin-bottom: 20px;
+    margin-top: 40px;
+    box-shadow: 0 0 20px #444;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+}
+
+button {
+    width: 100px;
+    padding: 15px 0;
+    border: none;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.flip {
+    background-color: #ff6600; /* Match with vibrant orange theme */
+    color: white;
+}
+
+.reset {
+    background-color: #c0392b; /* Dark red for reset */
+    color: white;
+}
+
+.flip:hover {
+    background-color: #e64a19; /* Lighter orange on hover */
+}
+
+.reset:hover {
+    background-color: #e74c3c; /* Lighter red on hover */
+}
+
+@keyframes spin-tails {
+    0% { transform: rotateX(0); }
+    100% { transform: rotateX(1980deg); }
+}
+
+@keyframes spin-heads {
+    0% { transform: rotateX(0); }
+    100% { transform: rotateX(2160deg); }
+}
+
+.betting {
+    margin-bottom: 20px;
+}
+
+.nav-left .quit-icon {
+    font-size: 22px;
+    cursor: pointer;
+    color: #f39c12; /* Yellow accent for quit button */
+}
+
+.betting label,
+.betting .choice {
+    display: block;
+    margin: 10px 0;
+}
+
+.balance {
+    font-weight: bold;
+    color: #27ae60; /* Green for balance */
+}
+
+.navbar {
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.nav-left .back-icon {
+    font-size: 22px;
+    cursor: pointer;
+    color: #27ae60; /* Green icon color */
+}
+
+body {
+    padding-top: 60px; /* Adjust for navbar space */
+}
+
+/* Separate Multiplier Table Styles */
+.multiplier-table {
+    background: #444;
+    padding: 15px;
+    border-radius: 8px;
+    width: 300px;
+    margin-left: 30px; /* Align to the right */
+    margin-right: 3px;
+    margin-top: 30px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.multiplier-table h3 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: white;
+}
+
+table th, table td {
+    padding: 8px;
+    text-align: center;
+    border: 1px solid #555;
+}
+
+table th {
+    background-color: #555;
+}
+
+table td {
+    background-color: #333;
+}
+
+table tr:nth-child(even) {
+    background-color: #444;
+}
+
+/* Notification Styles */
+.notification {
+    position: absolute;
+    top: 150px; /* You can adjust this to change its position */
+    left: 65%;
+    transform: translateX(-60%);
+    padding: 15px;
+    background-color: #f39c12; /* Green for win notifications */
+    color: white;
+    font-size: 18px;
+    border-radius: 5px;
+    text-align: center;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.notification.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.notification.show {
+    display: block;
+    opacity: 1;
+}
+
+.balance {
+    font-weight: bold;
+    color: #27ae60; /* Green for balance */
+    display: flex;
+    align-items: center;
+}
+
+.coin-icon {
+    width: 25px;  /* Adjust size */
+    height: 25px; /* Adjust size */
+    margin-left: 8px; /* Space between the text and the icon */
+}

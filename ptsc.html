@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guess the Coin</title>
+  <link rel="icon" type="image/x-icon" href="G-removebg-preview.png">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #141414;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .game-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .label {
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      margin: 0 20px;
+      padding: 10px;
+      border: 2px solid #555;
+      border-radius: 10px;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, 80px);
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .tile {
+      width: 80px;
+      height: 80px;
+      background-color: #141414;
+      border: 2px solid #555;
+      cursor: pointer;
+      border-radius: 25px;
+      background-image: url('QQQ.png');
+      background-size: 5.9em;
+      background-repeat: no-repeat;
+      background-position: center;
+      transition: background 0.3s;
+    }
+
+    .tile.revealed.coin {
+      background-image: url('coin.png');
+      background-size: 7.5em;
+    }
+
+    .tile.revealed.bomb {
+      background-image: url('bomb.png');
+      background-size: 5em;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+
+    #score-label {
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    #bet-container {
+      margin-top: 20px;
+    }
+
+    input {
+      font-size: 16px;
+      padding: 5px;
+      width: 100px;
+      margin-right: 10px;
+    }
+
+    #cashOutButton {
+      display: none; /* Hidden initially */
+    }
+    #quitButton {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  padding: 8px 15px;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 5px;
+  border: none;
+  background-color: #ff4c4c;
+  color: white;
+  z-index: 1000;
+  transition: background-color 0.3s ease;
+}
+
+#quitButton:hover {
+  background-color: #ff1a1a;
+}
+
+  </style>
+</head>
+<body>
+  <button id="quitButton" onclick="quitGame()">Back to Home</button>
+  <h1>Guess the Coin!</h1>
+  <p id="score-label">Money: <span id="score">100</span></p>
+
+  <div class="game-container">
+    <div id="coinLabel" class="label">Coins <span id="coinCount">12</span></div>
+    <div id="gameBoard" class="board"></div>
+    <div id="bombLabel" class="label">Bombs <span id="bombCount">4</span></div>
+  </div>
+
+  <div id="bet-container">
+    <input type="number" id="betAmount" min="1" placeholder="Enter bet amount">
+    <button id="startButton" onclick="startGame()">Start Game</button>
+    <button id="cashOutButton" onclick="cashOut()">Cash Out</button>
+  </div>
+
+  <script>
+    const board = document.getElementById('gameBoard');
+    const scoreEl = document.getElementById('score');
+    const coinCountEl = document.getElementById('coinCount');
+    const bombCountEl = document.getElementById('bombCount');
+    const betAmountInput = document.getElementById('betAmount');
+    const startButton = document.getElementById('startButton');
+    const cashOutButton = document.getElementById('cashOutButton');
+    
+    let score = 100; // Set initial score to 100
+    let tiles = [];
+    let coinCount = 12; // Static coin count
+    let bombCount = 4;  // Static bomb count
+    let betAmount = 0;
+    let winnings = 0;
+    let gameStarted = false;
+
+    // Initialize the board when the page loads
+    initBoard();
+
+    function initBoard() {
+      coinCount = 12;  // Static coins
+      bombCount = 4;   // Static bombs
+      updateLabels();
+      board.innerHTML = '';
+      tiles = [];
+
+      const contents = generateTileContents(16); // Total tiles = 16
+
+      for (let i = 0; i < 16; i++) {
+        const tile = document.createElement('div');
+        tile.classList.add('tile');
+        tile.dataset.content = contents[i];
+
+        tile.addEventListener('click', () => revealTile(tile));
+        board.appendChild(tile);
+        tiles.push(tile);
+      }
+    }
+
+    function startGame() {
+      betAmount = parseInt(betAmountInput.value);
+      if (isNaN(betAmount) || betAmount <= 0) {
+        alert("Please enter a valid bet amount!");
+        return;
+      }
+
+      if (betAmount > score) {
+        alert("You don't have enough money for this bet!");
+        return;
+      }
+
+      score -= betAmount; // Deduct the bet amount from the score
+      updateScore();
+
+      winnings = 0; // Reset winnings
+      gameStarted = true;
+      coinCount = 12;  // Keep coin count static
+      bombCount = 4;   // Keep bomb count static
+      updateLabels();
+
+      startButton.disabled = true; // Disable the "Start Game" button after it is clicked
+      cashOutButton.style.display = 'inline-block'; // Show the "Cash Out" button
+
+      // Reset board and generate new contents based on bet
+      const contents = generateTileContents(16);
+
+      tiles.forEach((tile, index) => {
+        tile.classList.remove('revealed', 'coin', 'bomb');
+        tile.dataset.content = contents[index];
+      });
+    }
+
+    function cashOut() {
+      score += winnings + betAmount; // Add bet amount and winnings to score
+      updateScore();
+      resetGame();
+    }
+
+    function generateTileContents(count) {
+      const contents = [];
+
+      const coins = Math.min(12, betAmount); // Max 12 coins, but limited by the bet amount
+      const bombs = Math.min(4, betAmount); // Max 4 bombs, but limited by the bet amount
+      bombCount = bombs;
+
+      for (let i = 0; i < count; i++) {
+        if (i < coins) {
+          contents.push('coin');
+        } else if (i < coins + bombs) {
+          contents.push('bomb');
+        } else {
+          contents.push('empty');
+        }
+      }
+
+      return shuffle(contents);
+    }
+
+    function shuffle(array) {
+      return array.sort(() => Math.random() - 0.5);
+    }
+
+    function revealTile(tile) {
+      if (tile.classList.contains('revealed')) return;
+
+      const content = tile.dataset.content;
+      tile.classList.add('revealed', content);
+
+      if (content === 'coin') {
+        winnings += betAmount; // Add bet amount to winnings when a coin is clicked
+        updateScore();
+        if (winnings >= betAmount * 3) {
+          cashOutButton.style.display = 'inline-block'; // Enable Cash Out after winning
+        }
+     } else if (content === 'bomb') {
+  setTimeout(() => {
+    alert('Boom! You hit a bomb!');
+    winnings = 0; // Lose potential winnings
+resetGame();  // End the current game
+
+  }, 100); // Small delay allows DOM update
+}
+
+    }
+
+    function resetGame() {
+      gameStarted = false;
+      winnings = 0;
+      startButton.disabled = false; // Enable the "Start Game" button again
+      cashOutButton.style.display = 'none'; // Hide the "Cash Out" button
+      betAmount = 0; // Reset bet amount
+      initBoard();
+    }
+
+    function updateScore() {
+      scoreEl.textContent = score;
+    }
+
+    function updateLabels() {
+      coinCountEl.textContent = coinCount; // Static coin count
+      bombCountEl.textContent = bombCount;  // Static bomb count
+    }
+    
+    function quitGame() {
+  if (confirm("Are you sure you want to quit?")) {
+    window.location.href = "userdashboard.html";
+  }
+}
+
+  </script>
+</body>
+</html>

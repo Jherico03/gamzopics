@@ -1,0 +1,149 @@
+body {
+  background-color: #141414;
+  color: #e1e1e1;
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.rps-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.message {
+  font-size: 26px;
+  margin-bottom: 40px;
+  color: #ff6600;
+}
+
+.images {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.computer img,
+.player img {
+  width: 150px;
+  height: auto;
+}
+
+.points {
+  font-size: 22px;
+  margin-bottom: 40px;
+}
+
+.options {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.options button {
+  background-color: transparent;
+  border: 2px solid #ff6600;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.options button:hover {
+  background-color: #ff6600;
+  color: #fff;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #1f1f1f;
+  border-bottom: 2px solid #ff6600;
+}
+
+#quitButton {
+  background-color: crimson;
+  border-color: crimson;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.money-display {
+  color: #ffcc00;
+  font-size: 18px;
+}
+
+.bet-section {
+  margin-bottom: 20px;
+}
+
+#betAmount {
+  padding: 10px;
+  font-size: 16px;
+  width: 200px;
+  border-radius: 5px;
+  border: 1px solid #555;
+  background-color: #222;
+  color: white;
+}
+
+/* Notification Styling */
+.notification {
+  margin-top: 30px;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  padding: 10px;
+  background-color: #ff6600;
+  border-radius: 8px;
+  display: none;
+}
+
+.multiplier-table {
+  margin-top: 50px;
+  font-size: 16px;
+  text-align: left;
+  color: white;
+}
+
+.multiplier-table h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.multiplier-table table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #ff6600;
+}
+
+.multiplier-table table th,
+.multiplier-table table td {
+  padding: 8px;
+  text-align: center;
+  border: 1px solid #ff6600;
+}
+
+.multiplier-table table th {
+  background-color: #ff6600;
+  color: white;
+}
+
+.coin-icon {
+  width: 28px; /* Adjust based on your image size */
+  height: 28px; /* Adjust based on your image size */
+  vertical-align: middle; /* Align the coin image with the text */
+  margin-right: 5px; /* Space between the icon and text */
+}
+

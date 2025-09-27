@@ -1,0 +1,565 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body & Font */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #141414;
+    color: #e1e1e1;
+}
+
+a {
+    text-decoration: none;
+    color: #ff6600;
+}
+
+h1, h2, h3 {
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #141414;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+body {
+    padding-top: 80px;
+}
+
+/* Adjust nav-content layout */
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+}
+
+/* Left side: Welcome text and ID */
+.nav-left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Add space between Welcome and ID */
+}
+
+/* Welcome Text */
+.welcome-text {
+    font-family: 'Poppins', sans-serif; /* Stylish font */
+    font-size: 20px; /* Larger font size */
+    font-weight: 600;
+    color: wheat; /* Bright orange color */
+    background: linear-gradient(135deg, #ff6600, #cc5200); /* Gradient background */
+    padding: 5px 15px;
+    border-radius: 20px;
+    box-shadow: 0px 0px 10px rgba(255, 102, 0, 0.4); /* Subtle glow */
+}
+
+/* User ID Text */
+.user-id {
+    font-family: 'Poppins', sans-serif; /* Consistent font */
+    font-size: 16px; /* Smaller font size */
+    font-weight: 400; /* Normal weight */
+    color: #ccc; /* Lighter gray color for ID */
+    background: rgba(255, 102, 0, 0.2); /* Subtle background color */
+    padding: 5px 10px;
+    border-radius: 20px;
+    box-shadow: 0px 0px 8px rgba(255, 102, 0, 0.2); /* Light shadow for subtle effect */
+}
+
+/* Center section (Deposit, Withdraw buttons, and Balance) */
+.nav-center {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Right side: Logout button */
+.auth-buttons {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Action buttons (Deposit and Withdraw) */
+.action-buttons {
+    display: flex;
+    gap: 20px;
+    
+}
+
+.action-btn {
+    background-color: #ff6600;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    background: linear-gradient(180deg, #d3d3c3, #ecf3de);
+  color: rgb(0, 0, 0);
+  border-radius: 0.4375em;
+      border: 0.125em solid #567321;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease;
+}
+
+.action-btn:hover {
+    background-color: #cc5200;
+}
+
+/* Balance Text */
+.nav-center span {
+    color: white;
+    font-size: 16px;
+}
+
+
+/* Auth buttons */
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.auth-btn {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.auth-btn:hover {
+    background-color: red;
+}
+
+.coin-icon {
+    width: 35px; /* Adjust the size as needed */
+    height: 35px;
+    vertical-align: middle; /* Aligns the image with the text */
+    margin-left: 5px; /* Adds space between the balance and the coin */
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    color: white;
+    margin-top: -100px;
+    margin-bottom: -150px;
+    
+}
+
+.hero-link {
+    display: inline-block;
+}
+
+.hero-image {
+    width: 750px;
+    height: auto;
+    animation: fadeInOut 6s infinite;
+    cursor: pointer;
+    margin-top: -30px;
+}
+
+
+/* Fade in/out keyframes */
+@keyframes fadeInOut {
+    0%, 100% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.hero .btn {
+    background-color: #ff6600;
+    color: white;
+    padding: 18px 40px;
+    border-radius: 30px;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease;
+}
+
+.hero .btn:hover {
+    background-color: #cc5200;
+}
+
+/* Games Section */
+.games {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.games h2 {
+    font-size: 48px;
+    margin-bottom: 50px;
+    color: #ff6600;
+}
+
+.game-cards {
+    display: flex;
+    gap: 10px;
+}
+
+.game-card {
+    width: 285px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.game-card::after {
+    content: attr(data-title);
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(255, 127, 14, 0.888);
+    color: #fff;
+    padding: 10px 12px;
+    border-radius: 5px;
+    font-size: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.game-card:hover::after {
+    opacity: 1;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+}
+
+.game-card img {
+    width: 100%;
+    height: 200px; /* Uniform height */
+    object-fit: cover; /* Ensures image covers the box without distortion */
+    border-radius: 30px;
+    margin-bottom: 15px;
+}
+
+.game-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #ff6600;
+}
+
+.game-card p {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #ddd;
+}
+
+.game-card .btn {
+    background-color: #ff6600;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    transition: background-color 0.3s ease;
+}
+
+.game-card .btn:hover {
+    background-color: #cc5200;
+}
+
+
+/* Footer */
+footer {
+    background-color: #111;
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+    margin-top: 60px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+
+/* Responsive Design */
+
+/* Tablets and below */
+@media (max-width: 992px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .search-bar {
+        width: 100%;
+        margin-top: 10px;
+        justify-content: space-between;
+    }
+
+    .search-bar input[type="text"] {
+        width: 70%;
+    }
+
+    .search-bar button {
+        flex: 1;
+        margin-left: 10px;
+    }
+
+    .hero-image {
+        width: 100%;
+        max-width: 90%;
+    }
+
+    .game-cards {
+        justify-content: center;
+    }
+
+    .game-card {
+        width: 45%;
+        margin-bottom: 20px;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 600px) {
+    .game-card {
+        width: 100%;
+    }
+
+    .hero {
+        padding: 60px 10px;
+        margin-top: -100px;
+        margin-bottom: -100px;
+    }
+
+    .games h2 {
+        font-size: 32px;
+    }
+
+    .search-bar input[type="text"] {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .search-bar button {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    header {
+        padding: 10px 20px;
+    }
+
+    header .logo {
+        font-size: 24px;
+    }
+}
+
+/* Horn Message Styling with Border */
+.horn-message {
+    font-size: 20px;
+    color: #ff6600;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid #ff6600;
+    border-radius: 10px;
+    padding: 12px 25px;
+    background-color: #1a1a1a;
+    margin: 20px auto;
+
+    box-shadow:
+        0 0 5px #ff6600,
+        0 0 10px #ff6600,
+        0 0 20px #ff6600;
+
+    overflow: hidden;
+}
+
+/* Horn Icon (glow bounce effect) */
+.horn-icon {
+    font-size: 28px;
+    color: yellow;
+    animation: horn-beat 1s infinite;
+}
+
+/* Sliding text from right loop */
+.horn-text {
+    display: inline-block;
+    animation: slideInRight 4s ease-in-out infinite;
+    white-space: nowrap;
+}
+
+/* Modal Styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Enable scrolling if needed */
+    background-color: rgb(0, 0, 0); /* Fallback color */
+    background-color: rgba(0, 0, 0, 0.4); /* Black with opacity */
+    padding-top: 60px;
+}
+
+/* Modal Content */
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* The Close Button */
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Form styling */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, select {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.submit-btn {
+    background-color: #ff6600;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.submit-btn:hover {
+    background-color: #cc5200;
+}
+
+.tap-coin-section {
+    text-align: center;
+    margin-top: 50px;
+    padding: 40px 20px;
+    background-color: #1a1a1a;
+    border-radius: 20px;
+    box-shadow: 0 0 15px #ff6600;
+}
+
+.tap-coin-section h2 {
+    color: #ff6600;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.coin-hugger-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Wrapper for the coin hugger image */
+.coin-hugger-wrapper {
+    border: 5px solid #ff6600; /* Same border size as before */
+    padding: 20px;
+    border-radius: 50%;
+    display: inline-block;
+    width: 300px; /* Keep the size of the border */
+    height: 300px; /* Keep the size of the border */
+    overflow: hidden; /* Ensure the image fits inside the border */
+    position: relative;
+}
+
+#coinHugger {
+    width: 25%; /* Image will take up the full width of the wrapper */
+    height: 25%; /* Image will take up the full height of the wrapper */
+    object-fit: contain; /* Ensures the image keeps its aspect ratio */
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#coinHugger:active {
+    transform: scale(1.1);
+}
+
+.coin-earned {
+    font-size: 18px;
+    color: white;
+}
+
+/* Stamina Bar */
+.stamina-bar-container {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.stamina-bar-background {
+    width: 100%;
+    background-color: #ddd;
+    border-radius: 10px;
+    height: 20px;
+    margin: 10px 0;
+}
+
+.stamina-bar {
+    width: 100%; /* Start at full */
+    background-color: #00ff00;
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.3s ease-in-out;
+}
+
+#stamina-status {
+    font-size: 18px;
+    color: white;
+}
+
+
+

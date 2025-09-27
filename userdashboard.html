@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Gamzo</title>
+    <link rel="icon" type="image/x-icon" href="G-removebg-preview.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="userdashboard.css">
+</head>
+<body>
+<header>
+    <!-- Navbar content -->
+    <div class="nav-content">
+        <div class="nav-left">
+            <!-- Modify the welcome text part of your header -->
+<span class="welcome-text">Welcome, <strong id="username">User</strong>!</span>
+
+            <span class="user-id">ID: 12345678</span>
+        </div>
+
+        <div class="nav-center">
+            <div class="action-buttons">
+                <button class="action-btn" id="depositBtn">Deposit</button>
+                <button class="action-btn" id="withdrawBtn">Withdraw</button>
+            </div>
+            <span>Balance: <img src="G-removebg-preview.png" alt="Coin" class="coin-icon"> <strong id="userBalance">0</strong></span>
+        </div>
+
+        <div class="auth-buttons">
+            <button class="auth-btn" id="logoutBtn">Logout</button>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <a href="#games" class="hero-link">
+        <img src="GAMZOOO-removebg-preview.png" alt="Hero Image" class="hero-image">
+    </a>
+</section>
+
+ <section id="games" class="games">
+    <h2>Popular Games</h2>
+    
+    <!-- Horn Message -->
+    <div class="horn-message">
+    <span class="horn-icon">&#128227;</span>
+    <span class="horn-text">Big Wins Await! Try our latest games and test your luck!</span>
+</div>
+    
+        <div class="game-cards">
+    <a href="sm.html" class="game-card" data-title="Slot Machine">
+        <img src="SLOTMACHINE.jpg" alt="Slot Game">
+    </a>
+    <a href="hm.html" class="game-card" data-title="Horse racing">
+        <img src="HORSE RACING.webp" alt="Horse Racing Game">
+    </a>
+    <a href="rps.html" class="game-card" data-title="Rock Paper Scissors">
+        <img src="RPS GAME.webp" alt="Rock Paper Scissors Game">
+    </a>
+    <a href="coinflip.html" class="game-card" data-title="Coin Flip">
+        <img src="COIN GAME.webp" alt="Coin Game">
+    </a>
+    <a href="dice.html" class="game-card" data-title="Dice">
+        <img src="DICE GAME1.jpg" alt="Dice Game">
+    </a>
+</div>
+
+<!-- Second row: ptsc and thimble -->
+<div class="game-cards second-row">
+    <a href="ptsc.html" class="game-card" data-title="Guess The Coin">
+        <img src="GTC.png" alt="Guess The Coin">
+    </a>
+    <a href="thimble.html" class="game-card" data-title="Thimble">
+        <img src="THIMBLES GAME.jpg" alt="Thimble">
+    </a>
+</div>
+    </section>
+
+<div class="tap-coin-section">
+    <h2>Tap to Earn Coins!</h2>
+    <div class="coin-hugger-container">
+        <img src="Tapp.png" alt="Coin Hugger" id="coinHugger">
+        <p>Tap the coin to earn coins!</p>
+        <p class="coin-earned">Coins Earned: <span id="earnedCoins">0</span></p>
+    </div>
+    <!-- Stamina Bar -->
+<div class="stamina-bar-container">
+    <label for="stamina">Stamina</label>
+    <div class="stamina-bar-background">
+        <div id="stamina-bar" class="stamina-bar"></div>
+    </div>
+    <p id="stamina-status">Stamina Remaining: <span id="stamina-value">100</span>%</p>
+</div>
+
+</div>
+
+<footer>
+    <p>&copy; 2025 Gamzo. All rights reserved.</p>
+</footer>
+
+<!-- Deposit and Withdraw Modal -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModal">&times;</span>
+        <h2 id="modalTitle">Choose Payment Method</h2>
+
+        <form id="paymentForm">
+            <label for="paymentMethod">Select Payment Method:</label>
+            <select id="paymentMethod" name="paymentMethod">
+                <option value="creditCard">Credit Card</option>
+                <option value="paypal">PayPal</option>
+                <option value="bankTransfer">Bank Transfer</option>
+            </select>
+
+            <label for="amount">Amount:</label>
+            <input type="number" id="amount" name="amount" placeholder="Enter amount" required>
+
+            <button type="submit" class="submit-btn">Confirm</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Open and close modal functions
+    const depositBtn = document.getElementById("depositBtn");
+    const withdrawBtn = document.getElementById("withdrawBtn");
+    const modal = document.getElementById("modal");
+    const closeModal = document.getElementById("closeModal");
+    const modalTitle = document.getElementById("modalTitle");
+
+    // Open modal for deposit
+    depositBtn.addEventListener("click", function() {
+        modal.style.display = "block";
+        modalTitle.innerHTML = "Deposit Funds";
+    });
+
+    // Open modal for withdraw
+    withdrawBtn.addEventListener("click", function() {
+        modal.style.display = "block";
+        modalTitle.innerHTML = "Withdraw Funds";
+    });
+
+    // Close modal
+    closeModal.addEventListener("click", function() {
+        modal.style.display = "none";
+    });
+
+    // Close modal if clicked outside of the modal content
+    window.onclick = function(event) {
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    };
+
+    // Add event listener to handle form submission
+    const paymentForm = document.getElementById("paymentForm");
+    paymentForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const paymentMethod = document.getElementById("paymentMethod").value;
+        const amount = document.getElementById("amount").value;
+
+        alert(`Payment Method: ${paymentMethod}\nAmount: $${amount}`);
+        modal.style.display = "none";
+    });
+
+       document.getElementById("logoutBtn").addEventListener("click", function() {
+        // Redirect the user to the index page
+        window.location.href = "index.html";  // Modify this to your desired logout page
+    });
+
+// Fetch the logged-in user's data from localStorage
+const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+if (loggedInUser) {
+  // Update the welcome text
+  const welcomeText = document.querySelector('.welcome-text');
+  welcomeText.textContent = `Welcome, ${loggedInUser.username}!`;  // Use the appropriate field (like username)
+
+  // Update the user ID
+  const userIdText = document.querySelector('.user-id');
+  userIdText.textContent = `ID: ${loggedInUser.id}`;  // Display the user ID
+}
+
+// Fetch the balance from localStorage when the page loads
+document.addEventListener("DOMContentLoaded", () => {
+    const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+    if (loggedInUser) {
+        document.getElementById("username").textContent = loggedInUser.username;
+    }
+  
+    // Fetch balance from localStorage and update the dashboard balance
+    const userBalance = localStorage.getItem('userBalance');
+    if (userBalance) {
+        document.getElementById("userBalance").textContent = userBalance;
+    }
+});
+
+let earnedCoins = 0;
+
+document.getElementById("coinHugger").addEventListener("click", () => {
+    if (currentStamina > 0) {
+        // Calculate the pesos per tap based on 5% stamina usage
+        let pesosEarnedPerTap = 0.1; // 5% stamina = 0.1 pesos
+        earnedCoins += pesosEarnedPerTap;
+        document.getElementById("earnedCoins").textContent = earnedCoins.toFixed(1);  // Display to one decimal place
+
+        // Deduct stamina
+        currentStamina -= 5; // 5% stamina per tap, adjust as needed
+        updateStaminaBar();
+
+        // If user is logged in, add coins to their balance
+        const user = JSON.parse(localStorage.getItem('loggedInUser'));
+        if (user) {
+            let currentBalance = parseFloat(document.getElementById("userBalance").textContent);
+            currentBalance += pesosEarnedPerTap;  // Add pesos per tap
+            document.getElementById("userBalance").textContent = currentBalance.toFixed(1);  // Display balance to one decimal place
+        }
+    }
+});
+
+
+// Variables for stamina mechanic
+let maxStamina = 100; // Maximum stamina
+let currentStamina = maxStamina; // Current stamina
+let rechargeRate = 1; // Recharge speed (percentage per second)
+let rechargeInterval; // Interval to recharge stamina
+
+// Stamina bar and status
+const staminaBar = document.getElementById("stamina-bar");
+const staminaValue = document.getElementById("stamina-value");
+const coinHugger = document.getElementById("coinHugger");
+const staminaStatus = document.getElementById("stamina-status");
+
+// Update stamina bar and status
+function updateStaminaBar() {
+    staminaBar.style.width = `${currentStamina}%`;
+    staminaValue.textContent = currentStamina;
+    if (currentStamina <= 0) {
+        staminaStatus.textContent = "Stamina Empty! Rest to Recharge.";
+        coinHugger.disabled = true; // Disable tapping when stamina is empty
+        startRecharge(); // Start recharging stamina
+    } else if (currentStamina < 100) {
+        staminaStatus.textContent = `Stamina Remaining: ${currentStamina}%`;
+        coinHugger.disabled = true; // Disable tapping when stamina is not 100%
+    } else {
+        staminaStatus.textContent = `Stamina Full! You can tap again.`;
+        coinHugger.disabled = false; // Enable tapping only when stamina is 100%
+    }
+}
+
+// Handle coin tap
+coinHugger.addEventListener("click", () => {
+    if (currentStamina > 0 && currentStamina < 100) {
+        // Calculate pesos per tap based on 1% stamina usage
+        let pesosEarnedPerTap = 0.02; // 1% stamina = 0.02 pesos
+
+        earnedCoins += pesosEarnedPerTap;
+        document.getElementById("earnedCoins").textContent = earnedCoins.toFixed(2); // Display to two decimal places
+
+        // Deduct stamina (1% per tap)
+        currentStamina -= 1; // 1% stamina per tap
+        updateStaminaBar(); // Update the stamina bar and status immediately
+
+        // If user is logged in, add coins to their balance
+        const user = JSON.parse(localStorage.getItem('loggedInUser'));
+        if (user) {
+            let currentBalance = parseFloat(document.getElementById("userBalance").textContent);
+            currentBalance += pesosEarnedPerTap;  // Add pesos per tap
+            document.getElementById("userBalance").textContent = currentBalance.toFixed(2);  // Display balance to two decimal places
+        }
+    }
+});
+
+// Recharge stamina
+function startRecharge() {
+    if (!rechargeInterval) {
+        rechargeInterval = setInterval(() => {
+            if (currentStamina < maxStamina) {
+                currentStamina += rechargeRate;
+                if (currentStamina >= maxStamina) {
+                    currentStamina = maxStamina;
+                    clearInterval(rechargeInterval); // Stop the recharge once full
+                    rechargeInterval = null;
+                    staminaStatus.textContent = "Stamina Recharged! You can tap again.";
+                    coinHugger.disabled = false; // Enable tapping again when stamina is full
+                }
+                updateStaminaBar(); // Update the stamina bar during recharge
+            }
+        }, 1000); // Recharge 1% per second
+    }
+}
+
+// Initial update to display the stamina bar
+updateStaminaBar();
+
+
+</script>
+
+</body>
+</html>
